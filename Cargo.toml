@@ -1,0 +1,31 @@
+[package]
+name = "twinseal"
+version = "0.1.0"
+edition = "2021"
+description = "Twin Seal v1: two-key encryption with HKDF-SHA256 and XChaCha20-Poly1305."
+readme = "README.md"
+repository = "https://github.com/teamlbdev/twinseal-rust"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+dotenvy = "0.15"
+getrandom = { version = "0.2", features = ["js"] }
+hkdf = "0.12"
+sha2 = "0.10"
+wasm-bindgen = "0.2"
+
+[[bin]]
+name = "encrypt"
+path = "src/bin/encrypt.rs"
+
+[[bin]]
+name = "decrypt"
+path = "src/bin/decrypt.rs"
+
+[[bin]]
+name = "gen-keys"
+path = "src/bin/gen_keys.rs"
