@@ -1,8 +1,24 @@
 # Twin Seal
 
+[![crates.io](https://img.shields.io/crates/v/twinseal.svg)](https://crates.io/crates/twinseal)
+[![docs.rs](https://docs.rs/twinseal/badge.svg)](https://docs.rs/twinseal)
+
 Twin Seal v1 seals a message with two independent 256-bit keys. HKDF-SHA256 mixes both keys with a fresh salt and a context string into a message key. XChaCha20-Poly1305 encrypts the plaintext and appends a Poly1305 tag.
 
-The protocol definition, sizes, and the fixed test vector are in [SPEC.md](SPEC.md).
+The published crate is [`twinseal` 0.1.0](https://crates.io/crates/twinseal). The protocol definition, sizes, and the fixed test vector are in [SPEC.md](SPEC.md). This tag is [v0.1.0](https://github.com/teamlbdev/twinseal-rust/releases/tag/v0.1.0).
+
+## Crate
+
+```toml
+[dependencies]
+twinseal = "0.1.0"
+```
+
+```bash
+cargo add twinseal
+```
+
+API documentation: [docs.rs/twinseal](https://docs.rs/twinseal).
 
 ## Features
 
