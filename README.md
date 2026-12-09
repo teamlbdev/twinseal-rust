@@ -53,6 +53,14 @@ fn main() -> Result<(), twinseal::Error> {
 
 The same binaries are `cargo run --release --bin gen-keys`, `--bin encrypt`, and `--bin decrypt`.
 
+## How a message moves
+
+![Seal on the left, open on the right, and the specification byte strip underneath](docs/seal-open.svg)
+
+Seal draws a fresh salt and nonce, derives a message key with HKDF-SHA256, and seals the plaintext with XChaCha20-Poly1305. Open splits the same blob, derives the message key again, and checks the tag. A wrong key, a different context, or a changed byte stops at `decryption failed` and returns no plaintext.
+
+The strip at the bottom is the specification vector for the plaintext `hi` and the context `notes`. `encrypt` will not reproduce those exact bytes, because each call draws a new salt and nonce.
+
 ## Blob
 
 ```text

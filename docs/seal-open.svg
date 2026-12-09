@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 980" width="1180" height="980" role="img">
+  <title>Twin Seal v1 seal and open</title>
+  <desc>Seal mixes two 32-byte keys, a salt, and a context through HKDF-SHA256, then seals the plaintext with XChaCha20-Poly1305. Open reverses that path and returns the plaintext or decryption failed. The bottom strip is the specification vector for the plaintext hi.</desc>
+  <rect width="1180" height="980" fill="#f7f5f1"/>
+  <text x="36" y="42" fill="#1c1915" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', serif" font-size="26">Twin Seal v1</text>
+  <text x="36" y="66" fill="#6b645c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">Two keys in. One message key. One tag on the way out.</text>
+
+  <rect x="28" y="88" width="512" height="560" rx="14" fill="#ffffff" stroke="#e4dfd6"/>
+  <rect x="560" y="88" width="584" height="560" rx="14" fill="#ffffff" stroke="#e4dfd6"/>
+
+  <text x="48" y="122" fill="#1f4d3a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">SEAL</text>
+  <text x="580" y="122" fill="#1e3a5f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">OPEN</text>
+
+  <!-- Seal inputs -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="48" y="140" width="112" height="58" rx="8" fill="#f3f7f4" stroke="#1f4d3a"/>
+    <text x="60" y="162" fill="#1f4d3a" font-size="11" font-weight="700">PLAINTEXT</text>
+    <text x="60" y="182" fill="#1c1915" font-size="14">bytes</text>
+
+    <rect x="172" y="140" width="112" height="58" rx="8" fill="#e7eef8" stroke="#1e3a5f"/>
+    <text x="184" y="162" fill="#1e3a5f" font-size="11" font-weight="700">key_a</text>
+    <text x="184" y="182" fill="#1c1915" font-size="14">32 bytes</text>
+
+    <rect x="296" y="140" width="112" height="58" rx="8" fill="#e7eef8" stroke="#1e3a5f"/>
+    <text x="308" y="162" fill="#1e3a5f" font-size="11" font-weight="700">key_b</text>
+    <text x="308" y="182" fill="#1c1915" font-size="14">32 bytes</text>
+
+    <rect x="420" y="140" width="96" height="58" rx="8" fill="#f8f1dc" stroke="#8a5a00"/>
+    <text x="432" y="162" fill="#8a5a00" font-size="11" font-weight="700">CONTEXT</text>
+    <text x="432" y="182" fill="#1c1915" font-size="14">0 to 255</text>
+
+    <path d="M276 206 v18" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M272 220 l4 6 l4 -6" fill="#b7b1a6"/>
+
+    <rect x="48" y="232" width="220" height="52" rx="8" fill="#f6f4fb" stroke="#5c4d7a"/>
+    <text x="60" y="253" fill="#5c4d7a" font-size="11" font-weight="700">SALT</text>
+    <text x="60" y="271" fill="#1c1915" font-size="13">16 random bytes</text>
+
+    <rect x="284" y="232" width="232" height="52" rx="8" fill="#f6f4fb" stroke="#5c4d7a"/>
+    <text x="296" y="253" fill="#5c4d7a" font-size="11" font-weight="700">NONCE</text>
+    <text x="296" y="271" fill="#1c1915" font-size="13">24 random bytes</text>
+
+    <path d="M276 292 v16" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M272 304 l4 6 l4 -6" fill="#b7b1a6"/>
+
+    <rect x="48" y="316" width="468" height="118" rx="10" fill="#f7faf8" stroke="#1f4d3a"/>
+    <text x="64" y="340" fill="#1f4d3a" font-size="14" font-weight="700">HKDF-SHA256</text>
+    <text x="64" y="364" fill="#1c1915" font-size="13">IKM = key_a || key_b</text>
+    <text x="64" y="384" fill="#1c1915" font-size="13">salt = the 16-byte salt</text>
+    <text x="64" y="404" fill="#1c1915" font-size="13">info = twinseal-v1 || context</text>
+    <text x="300" y="384" fill="#1f4d3a" font-size="13" font-weight="700">message key</text>
+    <text x="300" y="404" fill="#6b645c" font-size="12">32 bytes</text>
+
+    <path d="M276 442 v16" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M272 454 l4 6 l4 -6" fill="#b7b1a6"/>
+
+    <rect x="48" y="466" width="468" height="100" rx="10" fill="#fbf7f5" stroke="#9b3d3d"/>
+    <text x="64" y="490" fill="#9b3d3d" font-size="14" font-weight="700">XChaCha20-Poly1305</text>
+    <text x="64" y="514" fill="#1c1915" font-size="13">key = message key, nonce = nonce</text>
+    <text x="64" y="534" fill="#1c1915" font-size="13">aad = context, not the HKDF label</text>
+    <text x="64" y="554" fill="#6b645c" font-size="12">output = ciphertext || 16-byte tag</text>
+
+    <path d="M276 574 v16" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M272 586 l4 6 l4 -6" fill="#b7b1a6"/>
+    <text x="48" y="622" fill="#1c1915" font-size="13" font-weight="700">Blob</text>
+    <text x="92" y="622" fill="#6b645c" font-size="13">version || salt || nonce || ciphertext || tag</text>
+  </g>
+
+  <!-- Open path -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="580" y="146" fill="#1c1915" font-size="13" font-weight="700">Blob in</text>
+    <rect x="580" y="158" width="86" height="32" rx="6" fill="#eceae4" stroke="#8a847a"/>
+    <text x="596" y="178" fill="#1c1915" font-size="12">version</text>
+    <rect x="674" y="158" width="70" height="32" rx="6" fill="#d9e4f5" stroke="#1e3a5f"/>
+    <text x="694" y="178" fill="#1e3a5f" font-size="12">salt</text>
+    <rect x="752" y="158" width="84" height="32" rx="6" fill="#dceee4" stroke="#1f4d3a"/>
+    <text x="770" y="178" fill="#1f4d3a" font-size="12">nonce</text>
+    <rect x="844" y="158" width="110" height="32" rx="6" fill="#f3ddd6" stroke="#9b3d3d"/>
+    <text x="858" y="178" fill="#9b3d3d" font-size="12">ciphertext</text>
+    <rect x="962" y="158" width="158" height="32" rx="6" fill="#efe4c6" stroke="#8a5a00"/>
+    <text x="1020" y="178" fill="#8a5a00" font-size="12">tag</text>
+
+    <path d="M816 186 v16" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M812 198 l4 6 l4 -6" fill="#b7b1a6"/>
+
+    <rect x="580" y="210" width="540" height="72" rx="10" fill="#f7f8fb" stroke="#1e3a5f"/>
+    <text x="596" y="236" fill="#1e3a5f" font-size="14" font-weight="700">Split</text>
+    <text x="596" y="260" fill="#1c1915" font-size="13">Reject if shorter than 57 bytes, or version is not 0x01.</text>
+
+    <path d="M816 290 v16" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M812 302 l4 6 l4 -6" fill="#b7b1a6"/>
+
+    <rect x="580" y="314" width="540" height="100" rx="10" fill="#f7faf8" stroke="#1f4d3a"/>
+    <text x="596" y="340" fill="#1f4d3a" font-size="14" font-weight="700">Same HKDF-SHA256</text>
+    <text x="596" y="364" fill="#1c1915" font-size="13">key_a, key_b, the salt from the blob, the context</text>
+    <text x="596" y="388" fill="#6b645c" font-size="13">A different context produces a different message key.</text>
+
+    <path d="M816 422 v16" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M812 434 l4 6 l4 -6" fill="#b7b1a6"/>
+
+    <rect x="580" y="446" width="540" height="78" rx="10" fill="#fbf7f5" stroke="#9b3d3d"/>
+    <text x="596" y="472" fill="#9b3d3d" font-size="14" font-weight="700">Check the tag, then decrypt</text>
+    <text x="596" y="496" fill="#1c1915" font-size="13">Associated data is the context again.</text>
+
+    <path d="M740 532 v16" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M960 532 v16" stroke="#b7b1a6" stroke-width="1.5" fill="none"/>
+    <path d="M736 544 l4 6 l4 -6" fill="#b7b1a6"/>
+    <path d="M956 544 l4 6 l4 -6" fill="#b7b1a6"/>
+
+    <rect x="580" y="556" width="210" height="68" rx="10" fill="#e8f5ee" stroke="#1f4d3a"/>
+    <text x="596" y="582" fill="#1f4d3a" font-size="12" font-weight="700">TAG OK</text>
+    <text x="596" y="604" fill="#1c1915" font-size="16">plaintext</text>
+
+    <rect x="820" y="556" width="280" height="68" rx="10" fill="#fbf1f1" stroke="#9b3d3d"/>
+    <text x="836" y="582" fill="#9b3d3d" font-size="12" font-weight="700">TAG FAIL</text>
+    <text x="836" y="604" fill="#1c1915" font-size="16">decryption failed</text>
+  </g>
+
+  <!-- Example -->
+  <rect x="28" y="668" width="1116" height="280" rx="14" fill="#ffffff" stroke="#e4dfd6"/>
+  <text x="48" y="702" fill="#1c1915" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', serif" font-size="20">Specification vector</text>
+  <text x="48" y="726" fill="#6b645c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">Plaintext hi, context notes. Salt and nonce are fixed here so the bytes can be compared. encrypt draws new ones.</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+    <text x="48" y="762" fill="#6b645c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">plaintext</text>
+    <text x="150" y="762" fill="#1c1915">68 69</text>
+    <text x="230" y="762" fill="#6b645c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">hi</text>
+
+    <text x="48" y="788" fill="#6b645c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">key_a</text>
+    <text x="150" y="788" fill="#1e3a5f">000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f</text>
+
+    <text x="48" y="812" fill="#6b645c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">key_b</text>
+    <text x="150" y="812" fill="#1e3a5f">202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f</text>
+
+    <text x="48" y="836" fill="#6b645c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">message key</text>
+    <text x="150" y="836" fill="#1f4d3a">eb664aa97d17896fdeb0ddd50aea6832daee2484d0d8ccf9f8f0e9b423bc8dc3</text>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">
+    <rect x="48" y="860" width="36" height="44" rx="6" fill="#eceae4" stroke="#8a847a"/>
+    <text x="56" y="886" fill="#1c1915" font-family="ui-monospace, Menlo, monospace" font-size="12">01</text>
+
+    <rect x="92" y="860" width="250" height="44" rx="6" fill="#d9e4f5" stroke="#1e3a5f"/>
+    <text x="104" y="886" fill="#1e3a5f" font-family="ui-monospace, Menlo, monospace" font-size="11">000102030405060708090a0b0c0d0e0f</text>
+
+    <rect x="350" y="860" width="360" height="44" rx="6" fill="#dceee4" stroke="#1f4d3a"/>
+    <text x="362" y="886" fill="#1f4d3a" font-family="ui-monospace, Menlo, monospace" font-size="11">000102030405060708090a0b0c0d0e0f1011121314151617</text>
+
+    <rect x="718" y="860" width="64" height="44" rx="6" fill="#f3ddd6" stroke="#9b3d3d"/>
+    <text x="732" y="886" fill="#9b3d3d" font-family="ui-monospace, Menlo, monospace" font-size="12">b53d</text>
+
+    <rect x="790" y="860" width="328" height="44" rx="6" fill="#efe4c6" stroke="#8a5a00"/>
+    <text x="804" y="886" fill="#8a5a00" font-family="ui-monospace, Menlo, monospace" font-size="12">ff2836d113c8671fd6d9ed9eaec54b1d</text>
+
+    <text x="48" y="926" fill="#6b645c">version</text>
+    <text x="92" y="926" fill="#1e3a5f">salt, 16</text>
+    <text x="350" y="926" fill="#1f4d3a">nonce, 24</text>
+    <text x="718" y="926" fill="#9b3d3d">cipher</text>
+    <text x="790" y="926" fill="#8a5a00">tag, 16</text>
+    <text x="48" y="952" fill="#1c1915" font-size="13">Open with these keys and context notes returns hi. Any other context, either wrong key, or one flipped byte returns decryption failed.</text>
+  </g>
+</svg>
