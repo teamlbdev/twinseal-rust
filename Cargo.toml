@@ -5,6 +5,7 @@ edition = "2021"
 description = "Twin Seal v1: two-key encryption with HKDF-SHA256 and XChaCha20-Poly1305."
 readme = "README.md"
 repository = "https://github.com/teamlbdev/twinseal-rust"
+license = "MIT OR Apache-2.0"
 
 [lib]
 crate-type = ["cdylib", "rlib"]

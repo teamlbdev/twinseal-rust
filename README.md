@@ -135,6 +135,10 @@ Encrypt and decrypt throughput divide total plaintext bytes by the sum of the pe
 
 A size sweep from 10 to 1,000 characters, in steps of 10, is `cargo run --release --bin benchmark`. Each point is the mean of 50 calls.
 
+## License
+
+Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT license](LICENSE-MIT), at your option.
+
 ## Limits
 
 - Both keys must stay secret. Anyone who has both keys can open every blob.
